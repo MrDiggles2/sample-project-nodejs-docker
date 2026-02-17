@@ -1,0 +1,28 @@
+name: sample-project-nodejs-docker
+region: nyc3
+services:
+  - name: api
+    github:
+      repo: MrDiggles2/sample-project-nodejs-docker
+      branch: do-deploy-app-platform-1771358862
+      deploy_on_push: true
+    environment_slug: node-js
+    instance_size_slug: basic-xxs
+    instance_count: 1
+    http_port: 8080
+    run_command: node dist/index.js
+    source_dir: api
+    build_command: npm run build
+static_sites:
+  - name: web
+    github:
+      repo: MrDiggles2/sample-project-nodejs-docker
+      branch: do-deploy-app-platform-1771358862
+      deploy_on_push: true
+    environment_slug: node-js
+    source_dir: frontend
+    build_command: npm run build
+    output_dir: dist
+databases:
+  - name: sample-project-nodejs-docker-db
+    cluster_name: sample-project-nodejs-docker-db
