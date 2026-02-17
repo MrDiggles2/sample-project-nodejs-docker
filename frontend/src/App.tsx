@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import { api, type Todo, type CreateTodoInput } from "./api/client";
 import { TodoCard } from "./components/TodoCard";
+import { CompletedPage } from "./pages/CompletedPage";
 
-function App() {
+function TodoListPage() {
   const [todos, setTodos] = useState<Todo[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -100,6 +102,20 @@ function App() {
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-slate-100 to-slate-200">
       <div className="max-w-2xl mx-auto px-4 py-12">
         <header className="mb-10">
+          <nav className="mb-4 flex gap-4 text-sm">
+            <Link
+              to="/"
+              className="font-medium text-slate-800 border-b-2 border-slate-800 pb-1"
+            >
+              All Todos
+            </Link>
+            <Link
+              to="/completed"
+              className="text-slate-600 hover:text-slate-900 transition-colors"
+            >
+              Completed
+            </Link>
+          </nav>
           <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
             Todo App
           </h1>
@@ -223,6 +239,17 @@ function App() {
         </section>
       </div>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<TodoListPage />} />
+        <Route path="/completed" element={<CompletedPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
