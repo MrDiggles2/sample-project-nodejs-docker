@@ -1,0 +1,30 @@
+name: sample-project-nodejs-docker
+region: nyc3
+services:
+  - name: api
+    github:
+      repo: MrDiggles2/sample-project-nodejs-docker
+      branch: do-deploy-app-platform-1773693705
+      deploy_on_push: true
+    source_dir: api
+    dockerfile_path: api/Dockerfile
+    http_port: 3001
+    instance_size_slug: basic-xxs
+    instance_count: 1
+    envs:
+      - key: DATABASE_URL
+        scope: RUN_AND_BUILD_TIME
+        value: ${sample-project-nodejs-docker-db.DATABASE_URL}
+static_sites:
+  - name: frontend
+    github:
+      repo: MrDiggles2/sample-project-nodejs-docker
+      branch: do-deploy-app-platform-1773693705
+      deploy_on_push: true
+    source_dir: frontend
+    environment_slug: html
+    build_command: npm run build
+    output_dir: dist
+databases:
+  - name: sample-project-nodejs-docker-db
+    engine: PG
